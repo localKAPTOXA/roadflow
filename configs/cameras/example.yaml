@@ -1,0 +1,31 @@
+# Illustration for a 1280x720 frame; thresholds are provisional, not validated.
+# All file paths are relative to THIS YAML, not the current working directory.
+schema_version: '1.0'
+source:
+  path: ../../data/example.mp4
+  camera_id: camera-01
+  video_id: video-001
+  mode: batch
+regions:
+  - roi_id: road-01
+    road_segment_id: segment-01
+    direction_id: northbound
+    polygon: [[100, 100], [1100, 100], [1200, 650], [80, 650]]
+    exclusions: []
+detector:
+  backend: ann
+  weights: ../../models/vehicle-baseline.pt
+  version: baseline-pending
+  device: cpu
+motion:
+  mode: relative
+  stop_threshold: 2 # px/s in relative mode, km/h in calibrated mode
+delivery:
+  enabled: false
+  url: http://127.0.0.1:8000/api/v1/traffic-events
+  token_env: ROADFLOW_WEBHOOK_TOKEN
+  queue_path: ../../outputs/queue.sqlite3
+output:
+  directory: ../../outputs
+  visualization: false
+  evidence: false

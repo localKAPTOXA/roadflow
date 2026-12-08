@@ -1,0 +1,11 @@
+schema_version: '1.0'
+items:
+  - video_id: example-pending
+    path: example.mp4
+    source_url: null
+    license: pending-review
+    sha256: null
+    camera_id: camera-01
+    scene_group: pending
+    split: unassigned
+    acquired_at: null

@@ -1,0 +1,10 @@
+schema_version: '1.0'
+items:
+  - model_id: baseline-pending
+    path: vehicle-baseline.pt
+    architecture: pending-pilot
+    source_url: null
+    source_commit: null
+    license: pending-review
+    sha256: null
+    dataset_version: null
