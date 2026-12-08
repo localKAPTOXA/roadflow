@@ -19,7 +19,7 @@
 Используется Python 3.11; uv может загрузить его автоматически.
 
 ```bash
-git clone --branch codex/block-2-video-reader https://github.com/localKAPTOXA/roadflow.git
+git clone --branch main https://github.com/localKAPTOXA/roadflow.git
 cd roadflow
 uv sync --locked
 uv run --locked python -m traffic_vision --help
