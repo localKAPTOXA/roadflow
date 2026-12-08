@@ -62,6 +62,11 @@ class VideoFrame:
     height: int
     image: Any = field(repr=False, compare=False)
     timestamp_valid: bool = True
+    pts: int | None = None
+    time_base: str | None = None
+    source_seconds: float | None = None
+    scene_id: str = "scene-0000"
+    discontinuity: bool = False
 
     def __post_init__(self):
         if self.index < 0 or self.width <= 0 or self.height <= 0:

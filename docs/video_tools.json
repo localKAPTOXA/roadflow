@@ -1,0 +1,20 @@
+[
+  {
+    "name": "ffmpeg",
+    "version": "9.1",
+    "platform": "macos-x86_64",
+    "download_url": "https://evermeet.cx/ffmpeg/ffmpeg-9.1.zip",
+    "archive_sha256": "9962f7b3c01af9ac89673c91df9ef998343a280ac0857c295e2d2a301820598a",
+    "binary_sha256": "1e3026f19f8b8d67c5fa0987aa3bac376d45c7b0e0485dc22515fc011546f8c2",
+    "verification": "HTTPS download; ZIP CRC; successful -version; no GPG verification performed"
+  },
+  {
+    "name": "ffprobe",
+    "version": "9.1",
+    "platform": "macos-x86_64",
+    "download_url": "https://evermeet.cx/ffmpeg/ffprobe-9.1.zip",
+    "archive_sha256": "fe81b028c213d6387a5c6b315692b3ceddcd31eb6dae55bbcae257a862573918",
+    "binary_sha256": "272759075855b9d34a37b60dfef2274f599f12fe97735019aa5c763a2bf89e75",
+    "verification": "HTTPS download; ZIP CRC; successful -version; no GPG verification performed"
+  }
+]

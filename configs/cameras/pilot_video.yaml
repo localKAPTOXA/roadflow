@@ -1,0 +1,17 @@
+schema_version: '1.0'
+source:
+  path: ../../data/derived/zenodo-uhd-sc10-h264.mp4
+  camera_id: zenodo-uhd-sc10
+  video_id: uhd-sc10-h264
+  mode: batch
+reader:
+  stream_index: 0
+  timestamp_policy: error
+  decode_policy: error
+  gap_policy: mark
+  max_gap_seconds: 2
+  every_n: 1
+  scene_boundaries_seconds: []
+output:
+  directory: ../../outputs
+  log_level: INFO

@@ -16,9 +16,10 @@ from pydantic import ValidationError
 from traffic_vision import __version__
 from traffic_vision.config import load_config
 from traffic_vision.runtime import RunRecord
+from traffic_vision.video.cli import VIDEO_COMMANDS, add_video_commands, handle_video_command
 
 
-def doctor(*, check_ml: bool = False) -> dict:
+def doctor(*, check_ml: bool = False, check_video: bool = False) -> dict:
     packages = {}
     for package in [
         "pydantic",
@@ -82,6 +83,10 @@ def doctor(*, check_ml: bool = False) -> dict:
                 report["ml_check"] = "ok"
             except (OSError, subprocess.SubprocessError, ValueError):
                 report["ml_check"] = "torch import failed"
+    if check_video:
+        from traffic_vision.video.doctor import video_diagnostics
+
+        report["video"] = video_diagnostics()
     return report
 
 
@@ -97,10 +102,18 @@ def main(argv: list[str] | None = None) -> int:
     validate.add_argument("--config", required=True, type=Path)
     validate.add_argument("--check-resources", action="store_true")
     validate.add_argument("--record-run", action="store_true", help="Save validation run artifacts")
+    diagnostics.add_argument(
+        "--check-video", action="store_true", help="Check video tools and H.264"
+    )
+    add_video_commands(commands)
     args = parser.parse_args(argv)
+    if args.command in VIDEO_COMMANDS:
+        return handle_video_command(args)
     if args.command == "doctor":
-        report = doctor(check_ml=args.check_ml)
+        report = doctor(check_ml=args.check_ml, check_video=args.check_video)
         print(json.dumps(report, indent=2, ensure_ascii=False))
+        if args.check_video and not report["video"]["ready"]:
+            return 1
         if not report["foundation_ok"]:
             return 1
         if args.check_ml and (

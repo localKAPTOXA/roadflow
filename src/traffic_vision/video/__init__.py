@@ -1,1 +1,1 @@
-"""Video decoding and timestamps (next block)."""
+"""Video inspection, timestamp-aware decoding and frame extraction."""

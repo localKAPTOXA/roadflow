@@ -13,6 +13,7 @@ import yaml
 
 from traffic_vision import __version__
 from traffic_vision.config import AppConfig
+from traffic_vision.config.video import VideoConfig
 
 
 def git_metadata(directory: Path) -> dict:
@@ -35,7 +36,7 @@ def git_metadata(directory: Path) -> dict:
 class RunRecord:
     """Explicit lifecycle for one run; stores only allowlisted metadata."""
 
-    def __init__(self, config: AppConfig, *, command: str, repository: Path):
+    def __init__(self, config: AppConfig | VideoConfig, *, command: str, repository: Path):
         # command is a fixed command label, never raw argv or environment values.
         self.run_id = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ-") + uuid4().hex[:12]
         self.directory = config.output.directory / self.run_id
